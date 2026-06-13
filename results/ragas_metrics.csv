@@ -1,0 +1,5 @@
+metric,mean,n
+faithfulness,0.8345,47
+answer_relevancy,0.8200,50
+context_precision,0.6547,50
+context_recall,0.5042,48

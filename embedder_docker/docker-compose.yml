@@ -1,0 +1,30 @@
+# Запуск пайплайна на GPU-сервере. Выполнять из папки embedder_docker/.
+#   docker compose build
+#   docker compose run --rm pipeline           # вся матрица (deepvk + baselines)
+#   docker compose run --rm pipeline --main    # только основной метод (bge-m3)
+#
+# Данные и результаты монтируются томами — образ их не содержит.
+# Каталог данных по умолчанию — ../data (рядом с embedder_docker). Если данные
+# лежат в другом месте (напр. сетевой диск) — задайте HOST_DATA:
+#   HOST_DATA=/mnt/share/legal_rag_data docker compose run --rm pipeline
+
+services:
+  pipeline:
+    build: .
+    image: legal-rag-pipeline:latest
+    gpus: all                      # требует nvidia-container-toolkit
+    environment:
+      - PROJECT_ROOT=/app
+      - LEGAL_RAG_DATA=/app/data
+      - EMBED_DEVICE=cuda
+      - EMBED_BATCH=64             # снизьте до 32/16, если не хватает 6 ГБ VRAM
+      - EMBED_FP16=1
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+    volumes:
+      # данные (raw + processed + dense) — вход и выход в одном каталоге
+      - ${HOST_DATA:-../data}:/app/data
+      # таблицы метрик
+      - ${HOST_RESULTS:-../results}:/app/results
+      # кэш моделей HF (чтобы не качать повторно)
+      - ./hfcache:/app/.hfcache
+    shm_size: "2gb"

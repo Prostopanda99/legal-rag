@@ -1,0 +1,38 @@
+# RAG-система для судебных актов РФ — зависимости (Python 3.11)
+
+# --- Парсинг документов ---
+striprtf>=0.0.26          # решения sudact.ru в формате RTF
+python-docx>=1.1.0        # постановления Пленума (OOXML)
+
+# --- Эмбеддинги / модели ---
+torch>=2.2.0
+transformers>=4.40.0
+sentence-transformers>=3.0.0
+
+# --- Sparse retrieval ---
+rank-bm25>=0.2.2
+pymorphy3>=2.0.1          # поддерживаемый форк pymorphy2 для Python 3.11+
+pymorphy3-dicts-ru>=2.4.417150.5496807
+razdel>=0.5.0             # сегментация предложений RU
+
+# --- Оркестрация / LLM ---
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-huggingface>=0.1.0
+openai>=1.40.0            # DeepSeek через OpenRouter (совместимый API)
+python-dotenv>=1.0.0
+
+# --- Оценка ---
+ragas>=0.2.0
+datasets>=2.18.0
+bert-score>=0.3.13
+
+# --- Утилиты ---
+pandas>=2.2.0
+numpy>=2.0,<2.3          # scipy 1.17 / sklearn 1.9 собраны под numpy 2.x ABI
+rpds-py>=0.25.0,<1.0     # транзитивная (jsonschema/langchain); пин под Windows DLL
+tqdm>=4.66.0
+scikit-learn>=1.4.0
+
+# --- Демо (опционально) ---
+gradio>=4.0.0

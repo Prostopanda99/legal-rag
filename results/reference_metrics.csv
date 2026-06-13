@@ -1,0 +1,6 @@
+metric,mean,n
+exact_match,0.0000,50
+token_f1,0.2503,50
+bertscore_f1,0.7093,50
+bertscore_p,0.6829,50
+bertscore_r,0.7387,50

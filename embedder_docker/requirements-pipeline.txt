@@ -1,0 +1,27 @@
+# Зависимости пайплайна для Docker-образа.
+# torch/torchvision НЕ здесь — они в базовом образе pytorch/...-cuda.
+
+# Парсинг
+striprtf>=0.0.26
+python-docx>=1.1.0
+
+# Эмбеддинги
+transformers>=4.40.0
+sentence-transformers>=3.0.0
+huggingface_hub>=0.23.0
+
+# Sparse retrieval
+rank-bm25>=0.2.2
+pymorphy3>=2.0.1
+pymorphy3-dicts-ru
+razdel>=0.5.0
+
+# LLM / API (генерация, RAGAS — пригодится позже)
+openai>=1.40.0
+python-dotenv>=1.0.0
+
+# Утилиты
+numpy>=2.0,<2.3
+pandas>=2.2.0
+tqdm>=4.66.0
+scikit-learn>=1.4.0

@@ -1,0 +1,8 @@
+# Контекст сборки = embedder_docker/. Данные/кэш монтируются томами, не копируются.
+__pycache__/
+*.pyc
+hfcache/
+.hfcache/
+*.log
+.env
+.git/

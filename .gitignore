@@ -1,0 +1,32 @@
+# --- Секреты: НИКОГДА не коммитить ---
+.env
+**/.env
+*.key
+*_secret*
+
+# --- Окружение / кэш ---
+.venv/
+__pycache__/
+*.pyc
+
+# --- Данные и индексы (тяжёлые/сырые/производные; не публикуются, воспроизводятся) ---
+data/
+embedder_docker/hfcache/
+*.safetensors
+*.bin
+*.npz
+
+# --- Логи и служебные dev-скрипты ---
+*.log
+embedder_docker/src/_*.py
+
+# --- OS ---
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# --- Временные файлы Word ---
+~$*
+
+# --- Приватное: не публикуется ---
+no_pablic/
